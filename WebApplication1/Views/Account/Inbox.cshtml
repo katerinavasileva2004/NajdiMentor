@@ -1,0 +1,547 @@
+﻿@model WebApplication1.Models.InboxCombinedViewModel
+
+@{
+    ViewBag.Title = "Inbox";
+}
+
+@* Ensure an antiforgery token exists on the page for AJAX posts *@
+@Html.AntiForgeryToken()
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-primary fw-semibold">
+            <i class="bi bi-envelope-fill me-2"></i> Inbox
+        </h4>
+        <div>
+            @if (Model.IsMentor)
+            {
+                <span class="badge bg-primary me-2">Барања: @Model.MentorRequests.Count</span>
+            }
+            @if (Model.IsStudent)
+            {
+                <span class="badge bg-primary">Пораки: @Model.StudentMessages.Count</span>
+            }
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <div class="tab-content">
+            @* Mentor Requests Tab *@
+            @if (Model.IsMentor)
+            {
+                <div class="tab-pane fade show active" id="requests" role="tabpanel">
+                    <h6 class="text-secondary mb-3">Контакт барања</h6>
+
+                    @if (!Model.MentorRequests?.Any(i => i.ItemType == "Contact") ?? false)
+                    {
+                        <div class="text-center py-4 text-muted">
+                            <small>Нема контакт барања.</small>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive mb-4">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-primary">
+                                    <tr>
+                                        <th>Студент</th>
+                                        <th>Предмет</th>
+                                        <th>Тип на проект</th>
+                                        <th>Големина на тим</th>
+                                        <th>Порака</th>
+                                        <th>Статус</th>
+                                        <th>Датум</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.MentorRequests.Where(x => x.ItemType == "Contact"))
+                                    {
+                                        <tr class="request-row"
+                                            data-id="@item.Id"
+                                            data-item-type="@item.ItemType"
+                                            data-student="@item.StudentName"
+                                            data-subject="@item.Subject"
+                                            data-type="@item.ProjectType"
+                                            data-teamsize="@item.TeamSize"
+                                            data-message="@item.Message"
+                                            data-timestamp="@item.Timestamp.ToString("g")"
+                                            data-contact-status="@(item.ContactStatus?.ToString() ?? "")"
+                                            data-selected-topic="@Html.Raw(HttpUtility.HtmlEncode(item.SelectedTopicTitle ?? ""))">
+                                            <td class="fw-semibold">@item.StudentName</td>
+                                            <td>@item.Subject</td>
+                                            <td>@item.ProjectType</td>
+                                            <td>@item.TeamSize</td>
+                                            <td class="text-muted text-truncate" style="max-width: 300px;">@item.Message</td>
+                                            <td>
+                                                @if (item.ContactStatus == WebApplication1.Models.ContactStatus.Pending)
+                                                {
+                                                    <span class="badge bg-warning text-dark">Во очекување</span>
+                                                }
+                                                else if (item.ContactStatus == WebApplication1.Models.ContactStatus.Accepted)
+                                                {
+                                                    <span class="badge bg-success">Прифатено</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Одбиено</span>
+                                                }
+                                            </td>
+                                            <td class="text-secondary small">@item.Timestamp.ToString("g")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                    <h6 class="text-secondary mb-3">Мислења за одобрување</h6>
+
+                    @if (!Model.MentorRequests?.Any(i => i.ItemType == "Opinion") ?? false)
+                    {
+                        <div class="text-center py-3 text-muted">
+                            <small>Нема мислења за одобрување.</small>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-primary">
+                                    <tr>
+                                        <th>Студент</th>
+                                        <th>Порака</th>
+                                        <th>Статус</th>
+                                        <th>Датум</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var op in Model.MentorRequests.Where(x => x.ItemType == "Opinion"))
+                                    {
+                                        <tr class="opinion-row"
+                                            data-id="@op.Id"
+                                            data-student="@op.StudentName"
+                                            data-content="@op.Message"
+                                            data-status="@(op.OpinionStatus?.ToString() ?? "")"
+                                            data-timestamp="@op.Timestamp.ToString("g")"
+                                            style="cursor: pointer;">
+                                            <td class="fw-semibold">@op.StudentName</td>
+                                            <td class="text-muted text-truncate" style="max-width: 500px;">@((op.Message ?? "").Length > 160 ? (op.Message.Substring(0, 160) + "…") : op.Message)</td>
+                                            <td>
+                                                @if (op.OpinionStatus == WebApplication1.Models.OpinionStatus.Pending)
+                                                {
+                                                    <span class="badge bg-warning text-dark">Во очекување</span>
+                                                }
+                                                else if (op.OpinionStatus == WebApplication1.Models.OpinionStatus.Approved)
+                                                {
+                                                    <span class="badge bg-success">Одобрено</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Отфрлено</span>
+                                                }
+                                            </td>
+                                            <td class="text-secondary small">@op.Timestamp.ToString("g")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <div class="modal fade" id="opinionReviewModal" tabindex="-1" aria-labelledby="opinionReviewLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content border-0 shadow">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="opinionReviewLabel">Преглед на мислењето</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Затвори"></button>
+                            </div>
+                            <div class="modal-body">
+                                <dl class="row mb-0">
+                                    <dt class="col-sm-3">Студент</dt>
+                                    <dd class="col-sm-9" id="opStudent"></dd>
+
+                                    <dt class="col-sm-3">Датум</dt>
+                                    <dd class="col-sm-9" id="opTimestamp"></dd>
+
+                                    <dt class="col-sm-3">Мислење</dt>
+                                    <dd class="col-sm-9" id="opContent"></dd>
+
+                                    <dt class="col-sm-3">Статус</dt>
+                                    <dd class="col-sm-9" id="opStatus"></dd>
+                                </dl>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-success" id="approveOpinionBtn">Прифати</button>
+                                <button class="btn btn-danger" id="rejectOpinionBtn">Отфрли</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Затвори</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @* Student Messages Tab *@
+            @if (Model.IsStudent)
+            {
+                <div class="tab-pane fade @(Model.IsMentor ? "" : "show active")" id="messages" role="tabpanel">
+                    @if (Model.StudentMessages == null || !Model.StudentMessages.Any())
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-envelope-open fs-1 mb-3"></i>
+                            <p class="mb-0">Нема пораки</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="list-group">
+                            @foreach (var m in Model.StudentMessages)
+                            {
+                                var isUnread = !m.IsRead;
+                                <a class="list-group-item list-group-item-action student-message-row @(isUnread ? "bg-light" : "")"
+                                   data-id="@m.Id"
+                                   data-from="@($"{m.FromUser?.Name} {m.FromUser?.Surname}")"
+                                   data-subject="@m.Subject"
+                                   data-body="@m.Body"
+                                   data-timestamp="@m.Timestamp.ToString("g")"
+                                   href="#">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1 fw-semibold">@m.Subject</h6>
+                                        <small class="text-muted">@m.Timestamp.ToString("g")</small>
+                                    </div>
+                                    <p class="mb-1 text-muted">@((m.Body ?? "").Length > 120 ? (m.Body.Substring(0, 120) + "…") : m.Body)</p>
+                                    <small class="text-muted">
+                                        Од: @($"{m.FromUser?.Name} {m.FromUser?.Surname}")
+                                        @if (isUnread)
+                                        {
+                                            <span class="text-primary ms-2">• Ново</span>
+                                        }
+                                    </small>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Mentor request details modal (for mentor) -->
+<div class="modal fade" id="requestModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Детали за барањето</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Студент</dt>
+                    <dd class="col-sm-9" id="reqStudent"></dd>
+
+                    <dt class="col-sm-3">Предмет</dt>
+                    <dd class="col-sm-9" id="reqSubject"></dd>
+
+                    <dt class="col-sm-3">Избрана тема</dt>
+                    <dd class="col-sm-9" id="reqSelectedTopic">—</dd>
+
+                    <dt class="col-sm-3">Тип</dt>
+                    <dd class="col-sm-9" id="reqType"></dd>
+
+                    <dt class="col-sm-3">Големина на тим</dt>
+                    <dd class="col-sm-9" id="reqTeamSize"></dd>
+
+                    <dt class="col-sm-3">Порака</dt>
+                    <dd class="col-sm-9" id="reqMessage"></dd>
+
+                    <dt class="col-sm-3">Датум</dt>
+                    <dd class="col-sm-9" id="reqTimestamp"></dd>
+                </dl>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="reqAccept">Прифати</button>
+                <button class="btn btn-danger" id="reqReject">Одби</button>
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Затвори</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Reply modal partial (mentor -> student) *@
+@Html.Partial("_ReplyToStudentForm", new WebApplication1.Models.ReplyViewModel())
+
+<!-- Student message modal (shows full message) -->
+<div class="modal fade" id="studentMessageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="studentMsgTitle">Порака</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Од:</strong> <span id="msgFrom"></span></p>
+                <p><strong>Предмет:</strong> <span id="msgSubject"></span></p>
+                <hr />
+                <div id="msgBody" class="text-muted"></div>
+                <hr />
+                <small class="text-muted" id="msgTimestamp"></small>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Затвори</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <script>
+        (function ($) {
+            $(function () {
+                var antiToken = $('input[name="__RequestVerificationToken"]').first().val();
+
+                // request-row click (contact requests)
+                $(document).off('click', '.request-row').on('click', '.request-row', function (e) {
+                    var $row = $(this);
+                    $('#reqStudent').text($row.data('student'));
+                    $('#reqSubject').text($row.data('subject'));
+                    $('#reqSelectedTopic').text($row.data('selected-topic') || '—');
+                    $('#reqType').text($row.data('type'));
+                    $('#reqTeamSize').text($row.data('teamsize'));
+                    $('#reqMessage').text($row.data('message'));
+                    $('#reqTimestamp').text($row.data('timestamp'));
+                    $('#reqAccept').data('id', $row.data('id')).data('itemType', 'Contact');
+                    $('#reqReject').data('id', $row.data('id')).data('itemType', 'Contact');
+                    $('#requestModal').modal('show');
+                });
+
+                $(document).off('click', '#reqAccept').on('click', '#reqAccept', function (e) {
+                    e.preventDefault();
+                    var id = $(this).data('id');
+                    var antiToken = $('input[name="__RequestVerificationToken"]').first().val();
+
+                    if (!id) {
+                        console.error('reqAccept: missing id on button');
+                        return;
+                    }
+
+                    $.ajax({
+                        url: '/Account/AcceptMessage',
+                        type: 'POST',
+                        data: { id: id, __RequestVerificationToken: antiToken },
+                        success: function (res) {
+                            try {
+                                // If your controller returns JSON like { success:true, studentId: "...", requestId:..., subject: "..." }
+                                if (res && res.success) {
+                                    // close the request modal
+                                    $('#requestModal').modal('hide');
+
+                                    // if server returned studentId & requestId, open reply modal for mentor to send initial message
+                                    if (res.studentId) {
+                                        var $reply = $('#replyModal');
+                                        if ($reply.length) {
+                                            $reply.find('input[name="ToUserId"]').val(res.studentId);
+                                            $reply.find('input[name="RequestId"]').val(res.requestId || '');
+                                            $reply.find('input[name="Subject"]').val(res.subject ? 'Re: ' + res.subject : '');
+                                            $reply.find('textarea[name="Body"]').val('');
+                                            $reply.modal('show');
+                                            return;
+                                        }
+                                    }
+
+                                    // fallback: reload to show updated status
+                                    location.reload();
+                                } else {
+                                    console.error('AcceptMessage failed', res);
+                                    alert(res && res.message ? res.message : 'Грешка при прифаќање.');
+                                }
+                            } catch (ex) {
+                                console.error('AcceptMessage success handler error', ex, res);
+                                alert('Грешка при прифаќање.');
+                            }
+                        },
+                        error: function (xhr, status, err) {
+                            console.error('AJAX AcceptMessage error', status, err, xhr.responseText);
+                            alert('Грешка при прифаќање на барањето. Обидете се повторно.');
+                        }
+                    });
+                });
+
+                $(document).off('click', '#reqReject').on('click', '#reqReject', function (e) {
+                    e.preventDefault();
+                    var id = $(this).data('id');
+                    var antiToken = $('input[name="__RequestVerificationToken"]').first().val();
+
+                    if (!id) {
+                        console.error('reqReject: missing id on button');
+                        return;
+                    }
+
+                    if (!confirm('Дали сте сигурни дека сакате да го одбиете барањето?')) return;
+
+                    $.ajax({
+                        url: '/Account/RejectMessage',
+                        type: 'POST',
+                        data: { id: id, __RequestVerificationToken: antiToken },
+                        success: function (res) {
+                            try {
+                                if (res && (res.success === true || res === "" || res === null)) {
+                                    // some controllers return empty 200, some JSON; handle both
+                                    $('#requestModal').modal('hide');
+                                    location.reload();
+                                } else if (res && res.success === false) {
+                                    alert(res.message || 'Грешка при одбивање.');
+                                } else {
+                                    // fallback: refresh
+                                    $('#requestModal').modal('hide');
+                                    location.reload();
+                                }
+                            } catch (ex) {
+                                console.error('RejectMessage success handler error', ex, res);
+                                alert('Грешка при одбивање.');
+                            }
+                        },
+                        error: function (xhr, status, err) {
+                            console.error('AJAX RejectMessage error', status, err, xhr.responseText);
+                            alert('Грешка при одбивање на барањето. Обидете се повторно.');
+                        }
+                    });
+                });
+
+                // opinion-row click -> open opinion review modal
+                $(document).off('click', '.opinion-row').on('click', '.opinion-row', function (e) {
+                    e.preventDefault();
+                    var $el = $(this);
+                    $('#opStudent').text($el.data('student'));
+                    $('#opTimestamp').text($el.data('timestamp'));
+                    $('#opContent').text($el.data('content'));
+                    $('#opStatus').text($el.data('status'));
+                    $('#approveOpinionBtn').data('id', $el.data('id'));
+                    $('#rejectOpinionBtn').data('id', $el.data('id'));
+                    $('#opinionReviewModal').modal('show');
+                });
+
+                // approve opinion
+                $(document).off('click', '#approveOpinionBtn').on('click', '#approveOpinionBtn', function () {
+                    var id = $(this).data('id');
+                    $.ajax({
+                        url: '/Account/ApproveOpinion',
+                        type: 'POST',
+                        data: { id: id, __RequestVerificationToken: antiToken },
+                        success: function (res) {
+                            if (res && res.success) {
+                                $('#opinionReviewModal').modal('hide');
+                                location.reload();
+                            } else {
+                                alert('Грешка при одобрување на мислењето.');
+                            }
+                        },
+                        error: function () {
+                            alert('Грешка при одобрување на мислењето.');
+                        }
+                    });
+                });
+
+                // reject opinion
+                $(document).off('click', '#rejectOpinionBtn').on('click', '#rejectOpinionBtn', function () {
+                    var id = $(this).data('id');
+                    $.ajax({
+                        url: '/Account/RejectOpinion',
+                        type: 'POST',
+                        data: { id: id, __RequestVerificationToken: antiToken },
+                        success: function (res) {
+                            if (res && res.success) {
+                                $('#opinionReviewModal').modal('hide');
+                                location.reload();
+                            } else {
+                                alert('Грешка при отфрлање на мислењето.');
+                            }
+                        },
+                        error: function () {
+                            alert('Грешка при отфрлање на мислењето.');
+                        }
+                    });
+                });
+
+                // ---------- Reply form submit (mentor reply) ----------
+                $(document).off('submit', '#replyForm').on('submit', '#replyForm', function (e) {
+                    e.preventDefault();
+                    var $form = $(this);
+                    var data = $form.serialize();
+
+                    $.ajax({
+                        url: $form.attr('action'),
+                        type: 'POST',
+                        data: data,
+                        success: function (res) {
+                            if (res && res.success) {
+                                $('#replyModal').modal('hide');
+                                alert(res.message || 'Reply sent.');
+                                location.reload();
+                            } else if (res && res.errors) {
+                                alert(res.errors.join("\n"));
+                            } else {
+                                alert('Грешка при испраќање порака.');
+                            }
+                        },
+                        error: function (xhr) {
+                            console.error(xhr.responseText);
+                            alert('Грешка при испраќање порака.');
+                        }
+                    });
+                });
+
+                // ---------- Student: clicking a message row ----------
+                $(document).off('click', '.student-message-row').on('click', '.student-message-row', function (e) {
+                    e.preventDefault();
+                    var $row = $(this);
+                    var id = $row.data('id');
+                    $('#msgFrom').text($row.data('from'));
+                    $('#msgSubject').text($row.data('subject'));
+                    $('#msgBody').text($row.data('body'));
+                    $('#msgTimestamp').text($row.data('timestamp'));
+                    $('#studentMessageModal').modal('show');
+
+                    // Mark it read on server (only if unread)
+                    $.ajax({
+                        url: '/Account/MarkMessageRead',
+                        type: 'POST',
+                        data: { id: id, __RequestVerificationToken: antiToken },
+                        success: function () {
+                            // visually remove "new" indicator
+                            $row.removeClass('bg-light');
+                            $row.find('.text-primary').remove();
+                        },
+                        error: function () {
+                            // ignore errors silently
+                            console.warn('Failed to mark read');
+                        }
+                    });
+                });
+            });
+        })(jQuery);
+    </script>
+
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: #f1f7ff;
+            cursor: pointer;
+        }
+
+        .modal-header {
+            border-top-left-radius: .5rem;
+            border-top-right-radius: .5rem;
+        }
+
+        .badge {
+            font-size: 0.85rem;
+            padding: 0.4em 0.6em;
+        }
+
+        .student-message-row.bg-light {
+            background-color: #eef7ff !important;
+        }
+    </style>
+}

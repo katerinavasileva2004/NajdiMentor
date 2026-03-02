@@ -1,0 +1,93 @@
+﻿@{
+    ViewBag.Title = "Почетна";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>
+
+<section class="bg-light py-5">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="display-5 fw-bold text-primary">Добредојдовте на NajdiMentor</h1>
+        <p class="lead text-secondary mt-3">
+            Платформа која ги поврзува студентите со професори-ментори на ФИНКИ според интереси, предмети и достапност.
+        </p>
+        <a href="@Url.Action("ViewMentors", "Account")" class="btn btn-primary btn-lg mt-4 px-4">Разгледај ментори</a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="text-center mb-4" data-aos="fade-down">
+        <h2 class="fw-semibold text-dark">Зошто да го користиш NajdiMentor?</h2>
+        <p class="text-muted">Со помош на нашата веб апликација, комуникацијата со професорите станува полесна.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Интелигентно пребарување</h5>
+                    <p class="card-text text-secondary">Филтрирање низ ментори според име, факултетски предмети, интереси и достапност на менторот.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Лесна комуникација</h5>
+                    <p class="card-text text-secondary">Овозможен контакт меѓу студенти и ментори на самиот систем.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Достапност на информации</h5>
+                    <p class="card-text text-secondary">Сите информации за професорите се достапни на нивните профили, како термини за консултации, предмети и нивни минати проекти.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white py-5 border-top">
+    <div class="container">
+        <div class="text-center mb-4" data-aos="fade-down">
+            <h2 class="fw-semibold text-dark">Како функционира?</h2>
+            <p class="text-muted">Три едноставни чекори до идеалниот ментор.</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <div class="fs-1 text-primary mb-2">1</div>
+                    <h5 class="fw-bold">Регистрирај се</h5>
+                    <p class="text-muted">Креирај профил како студент или ментор и најави се во системот.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <div class="fs-1 text-primary mb-2">2</div>
+                    <h5 class="fw-bold">Пронајди ментор</h5>
+                    <p class="text-muted">Филтрирај по интереси, предмети, достапност или погледни мислења од студенти.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="p-4 border rounded shadow-sm h-100">
+                    <div class="fs-1 text-primary mb-2">3</div>
+                    <h5 class="fw-bold">Контактирај и соработувај</h5>
+                    <p class="text-muted">Испрати барање и започни колаборација преку безбеден, архивиран систем.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-primary text-white py-5 mt-5">
+    <div class="container text-center" data-aos="fade-up">
+        <h3 class="mb-3">Работи со вистинскиот ментор</h3>
+        <p class="mb-4">Започни денес и искористи ја платформата која го менува начинот на академска соработка.</p>
+        <a href="@Url.Action("Mentors", "Browse")" class="btn btn-light text-primary px-4">Пребарај ментори</a>
+    </div>
+</section>

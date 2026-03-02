@@ -1,0 +1,34 @@
+﻿@model WebApplication1.Models.ReplyViewModel
+
+<div class="modal fade" id="replyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Испрати порака до студент</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Затвори"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("SendReplyToStudent", "Account", FormMethod.Post, new { id = "replyForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.ToUserId)
+                    @Html.HiddenFor(m => m.RequestId)
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Subject, "Предмет")
+                        @Html.TextBoxFor(m => m.Subject, new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Body, "Порака")
+                        @Html.TextAreaFor(m => m.Body, new { @class = "form-control", rows = 6 })
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Испрати</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

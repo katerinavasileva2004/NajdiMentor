@@ -1,0 +1,106 @@
+﻿@model WebApplication1.Models.MentorContact
+
+@{
+    ViewBag.Title = "ContactForm";
+    var subjectOptions = new[]
+    {
+        new SelectListItem { Text = "Вештачка интелигенција", Value = "Вештачка интелигенција" },
+        new SelectListItem { Text = "Интернет технологии", Value = "Интернет технологии" },
+        new SelectListItem { Text = "Оперативни системи", Value = "Оперативни системи" },
+        new SelectListItem { Text = "Анализа на софтверски барања", Value = "Анализа на софтверски барања" },
+        new SelectListItem { Text = "Интернет програмирање на клиентска страна", Value = "Интернет програмирање на клиентска страна" },
+        new SelectListItem { Text = "Математика 3", Value = "Математика 3" },
+        new SelectListItem { Text = "Веројатност и статистика", Value = "Веројатност и статистика" },
+        new SelectListItem { Text = "Мултимедијални технологии", Value = "Мултимедијални технологии" },
+        new SelectListItem { Text = "Дигитизација", Value = "Дигитизација" },
+        new SelectListItem { Text = "Економија за ИКТ инженери", Value = "Економија за ИКТ инженери" },
+        new SelectListItem { Text = "Маркетинг", Value = "Маркетинг" },
+        new SelectListItem { Text = "Објектно ориентирано програмирање", Value = "Објектно оријентирано програмирање" }
+    };
+}
+
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="contactModalLabel">Контакт</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Откажи"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("SendContact", "Account", FormMethod.Post, new { id = "contactForm", @class = "ajax-form" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.MentorId)
+
+                    <div class="mb-3">
+                        @Html.Label("Тип на проект")
+                        @Html.TextBoxFor(m => m.Type, new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Големина на тим")
+                        @Html.TextBoxFor(m => m.TeamSize, new { @class = "form-control", type = "number", min = "1" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Предмет")
+                        @Html.DropDownListFor(m => m.SubjectName, subjectOptions, "-- Избери предмет --", new { @class = "form-control" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Предлог тема (опционално)")
+                        <select id="topicSelect" name="TopicSuggestionId" class="form-select">
+                            <option value="">-- Без тема --</option>
+                            @{
+                                // server-side seed: show available topics for this mentor if Model.MentorId exists
+                                if (!string.IsNullOrEmpty(Model?.MentorId))
+                                {
+                                    var _db = new WebApplication1.Models.ApplicationDbContext();
+                                    var topics = _db.TopicSuggestions
+                                        .Where(t => t.MentorId == Model.MentorId && !t.IsAssigned)
+                                        .OrderByDescending(t => t.CreatedAt)
+                                        .ToList();
+                                    foreach (var t in topics)
+                                    {
+                                        <option value="@t.Id">@t.Title</option>
+                                    }
+                                    _db.Dispose();
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.Label("Дополнителни информации")
+                        @Html.TextAreaFor(m => m.Message, new { @class = "form-control", rows = 4 })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Испрати</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        // When modal shown, ensure MentorId is set on hidden input (if called from button)
+        $(document).on('show.bs.modal', '#contactModal', function (e) {
+            var btn = $(e.relatedTarget);
+            var mentorId = btn.data('mentor');
+            if (mentorId) $(this).find("input[name='MentorId']").val(mentorId);
+
+            // If we didn't render server-side options (maybe modal reused), fetch available topics
+            var $select = $(this).find('#topicSelect');
+            if ($select.find('option').length <= 1 && mentorId) {
+                $.get('/Account/GetMentorTopics', { mentorId: mentorId }, function (res) {
+                    if (!res || !res.success) return;
+                    res.topics.forEach(function (t) {
+                        $select.append('<option value="' + t.Id + '">' + t.Title + '</option>');
+                    });
+                });
+            }
+        });
+    </script>
+}

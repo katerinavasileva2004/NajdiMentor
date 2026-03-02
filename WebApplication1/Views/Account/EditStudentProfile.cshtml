@@ -1,0 +1,177 @@
+﻿@model WebApplication1.Models.EditStudentModel
+
+@{
+    ViewBag.Title = "EditStudentProfile";
+}
+
+<h2>EditStudentProfile</h2>
+
+@{
+    var topicOptions = new[]
+{
+        new SelectListItem { Text = "Вештачка интелигенција", Value = "Вештачка интелигенција" },
+        new SelectListItem { Text = "Машинско учење", Value = "Машинско учење" },
+        new SelectListItem { Text = "UI/UX дизајн", Value = "UI/UX дизајн" },
+        new SelectListItem { Text = "Сајбер безбедност", Value = "Сајбер безбедност" },
+        new SelectListItem { Text = "Веб програмирање", Value = "Веб програмирање" },
+        new SelectListItem { Text = "Математика", Value = "Математика" },
+        new SelectListItem { Text = "Роботика", Value = "Роботика" },
+        new SelectListItem { Text = "Едукација", Value = "Едукација" },
+        new SelectListItem { Text = "Физика", Value = "Физика" },
+        new SelectListItem { Text = "Алгоритми", Value = "Алгоритми" },
+        new SelectListItem { Text = "Уметност", Value = "Уметност" },
+        new SelectListItem { Text = "Биоинформатика", Value = "Биоинформатика" }
+    };
+
+    var subjectOptions = new[]
+{
+        new SelectListItem { Text = "Вештачка интелигенција", Value = "Вештачка интелигенција" },
+        new SelectListItem { Text = "Интернет технологии", Value = "Интернет технологии" },
+        new SelectListItem { Text = "Оперативни системи", Value = "Оперативни системи" },
+        new SelectListItem { Text = "Анализа на софтверски барања", Value = "Анализа на софтверски барања" },
+        new SelectListItem { Text = "Интернет програмирање на клиентска страна", Value = "Интернет програмирање на клиентска страна" },
+        new SelectListItem { Text = "Математика 3", Value = "Математика 3" },
+        new SelectListItem { Text = "Веројатност и статистика", Value = "Веројатност и статистика" },
+        new SelectListItem { Text = "Мултимедијални технологии", Value = "Мултимедијални технологии" },
+        new SelectListItem { Text = "Дигитизација", Value = "Дигитизација" },
+        new SelectListItem { Text = "Економија за ИКТ инженери", Value = "Економија за ИКТ инженери" },
+        new SelectListItem { Text = "Маркетинг", Value = "Маркетинг" },
+        new SelectListItem { Text = "Објектно ориентирано програмирање", Value = "Објектно ориентирано програмирање" }
+    };
+
+    var majorOptions = new List<SelectListItem>
+{
+        new SelectListItem { Text = "СИИС", Value = "СИИС" },
+        new SelectListItem { Text = "ИМБ", Value = "ИМБ" },
+        new SelectListItem { Text = "ПИТ", Value = "ПИТ" },
+        new SelectListItem { Text = "КИ", Value = "КИ" },
+        new SelectListItem { Text = "КН", Value = "КН" },
+        new SelectListItem { Text = "SEIS", Value = "SEIS" },
+    };
+}
+
+<div class="card shadow-sm p-4 mb-5">
+    <h3 class="mb-4 text-primary">Уреди профил</h3>
+    @using (Html.BeginForm("EditStudentProfile", "Account", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Име</label>
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", required = "required" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Смер</label>
+        @Html.DropDownListFor(m => m.Major, majorOptions, "--Избери...--", new { @class = "form-select" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Презиме</label>
+        @Html.TextBoxFor(m => m.Surname, new { @class = "form-control", required = "required" })
+        @Html.ValidationMessageFor(m => m.Surname, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Циклус</label>
+        @Html.TextBoxFor(m => m.Cycle, new { @class = "form-control", type = "number", min = "1", max = "3" })
+        @Html.ValidationMessageFor(m => m.Cycle, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Индекс</label>
+        @Html.TextBoxFor(m => m.Index, new { @class = "form-control", type = "text" })
+        @Html.ValidationMessageFor(m => m.Index, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Семестар</label>
+        @Html.TextBoxFor(m => m.Semester, new { @class = "form-control", type = "number", min = "1", max = "8" })
+        @Html.ValidationMessageFor(m => m.Semester, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Биографија</label>
+        @Html.TextAreaFor(m => m.Biography, 5, 0, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Biography, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Предмети</label>
+        <div class="d-flex align-items-center mb-2">
+            <select id="subjectSelect" class="form-select me-2">
+                <option value="">-- Избери предмет --</option>
+                @foreach (var opt in subjectOptions)
+                {
+                    <option value="@opt.Value">@opt.Text</option>
+                }
+            </select>
+            <button id="addSubjectBtn" type="button" class="btn btn-outline-primary">Додади</button>
+        </div>
+        <ul id="selectedSubjectsList" class="list-group">
+            @foreach (var sub in Model.Subjects ?? new List<string>())
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @sub
+                    <button type="button" class="btn-close remove-subject" aria-label="Remove"></button>
+                    <input type="hidden" name="Subjects" value="@sub" />
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Интереси</label>
+        <div class="d-flex align-items-center mb-2">
+            <select id="topicSelect" class="form-select me-2">
+                <option value="">-- Избери интерес --</option>
+                @foreach (var opt in topicOptions)
+                {
+                    <option value="@opt.Value">@opt.Text</option>
+                }
+            </select>
+            <button id="addTopicBtn" type="button" class="btn btn-outline-primary">Додади</button>
+        </div>
+        <ul id="selectedTopicsList" class="list-group">
+            @foreach (var top in Model.Topics ?? new List<string>())
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @top
+                    <button type="button" class="btn-close remove-topic" aria-label="Remove"></button>
+                    <input type="hidden" name="Topics" value="@top" />
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="col-12 text-end">
+        <button type="submit" class="btn btn-primary me-2">Зачувај</button>
+        <a href="@Url.Action("StudentProfile", new { id = Model.Id })" class="btn btn-secondary">Откажи</a>
+    </div>
+</div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        (function () {
+            var subjectsList = document.getElementById('selectedSubjectsList');
+            var topicsList = document.getElementById('selectedTopicsList');
+
+            subjectsList.addEventListener('click', function (e) { if (e.target.classList.contains('remove-subject')) e.target.closest('li').remove(); });
+            topicsList.addEventListener('click', function (e) { if (e.target.classList.contains('remove-topic')) e.target.closest('li').remove(); });
+
+            function addItem(list, selectId, hiddenName, removeClass) {
+                var select = document.getElementById(selectId);
+                var val = select.value, txt = select.options[select.selectedIndex].text;
+                if (!val) return;
+                if (Array.from(list.querySelectorAll('input[name="' + hiddenName + '"]')).some(i => i.value === val)) return;
+                var li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.innerHTML = txt + `<button type="button" class="btn-close ${removeClass}" aria-label="Remove"></button><input type="hidden" name="${hiddenName}" value="${val}" />`;
+                list.appendChild(li);
+            }
+            document.getElementById('addSubjectBtn').addEventListener('click', () => addItem(subjectsList, 'subjectSelect', 'Subjects', 'remove-subject'));
+            document.getElementById('addTopicBtn').addEventListener('click', () => addItem(topicsList, 'topicSelect', 'Topics', 'remove-topic'));
+        })();
+    </script>
+}

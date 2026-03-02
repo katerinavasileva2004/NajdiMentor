@@ -1,0 +1,270 @@
+﻿@using Microsoft.AspNet.Identity
+@using WebApplication1.Models
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <title>@ViewBag.Title - Најди Ментор</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #0056b3 !important;
+            font-weight: 600;
+            margin-right: 20px;
+            padding: 10px 0;
+        }
+
+            .nav-link:hover,
+            .nav-link:focus {
+                text-decoration: underline;
+                color: #003f7f !important;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+                margin-right: 10px;
+            }
+
+        .navbar-nav {
+            align-items: center;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,..."); /* optional custom icon */
+        }
+
+        footer {
+            color: #777;
+        }
+
+        /* notification dropdown tweaks */
+        .dropdown-menu .list-group-item {
+            border: none;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+            .dropdown-menu .list-group-item:hover {
+                background-color: #f8faff;
+            }
+
+        #mentorNotificationBadge, #studentNotificationBadge, #notificationBadge {
+            font-size: 0.65rem;
+            padding: 0.32em 0.45em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="@Url.Action("Index", "Home")">
+                <img src="~/Content/Images/logo2.png" alt="NajdiMentor" style="height: 60px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        @Html.ActionLink("Ментори", "ViewMentors", "Account", null, new { @class = "nav-link" })
+                    </li>
+                </ul>
+
+                @Html.Partial("_LoginPartial")
+
+                @{
+                    // short-lived context to detect user type (dispose immediately)
+                    var isMentor = false;
+                    var isStudent = false;
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        var currentUserId = User.Identity.GetUserId();
+                        using (var _ctx = new ApplicationDbContext())
+                        {
+                            isMentor = _ctx.Users.OfType<Mentor>().Any(m => m.Id == currentUserId);
+                            isStudent = _ctx.Users.OfType<Student>().Any(s => s.Id == currentUserId);
+                        }
+                    }
+                }
+
+                <ul class="navbar-nav ms-2 align-items-center">
+                    @* Mentor notifications *@
+                    @if (isMentor)
+                    {
+                        <li class="nav-item dropdown me-2">
+                            <a class="nav-link position-relative" href="#" id="mentorNotificationsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bell fs-5"></i>
+                                <span id="mentorNotificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary d-none">0</span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-2" aria-labelledby="mentorNotificationsDropdown" style="width: 340px;">
+                                <li class="dropdown-header text-primary fw-semibold border-bottom pb-2">Известувања</li>
+                                <div id="mentorNotificationsList" class="list-group list-group-flush">
+                                    <p class="text-center text-muted my-3">Нема нови известувања</p>
+                                </div>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <a class="dropdown-item text-center text-primary" href="@Url.Action("Inbox", "Account")">
+                                        <i class="bi bi-inbox me-1"></i> Прикажи сите
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+
+                    @* Student notifications *@
+                    @if (isStudent)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link position-relative" href="#" id="studentNotificationsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bell fs-5"></i>
+                                <span id="studentNotificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary d-none">0</span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 p-2" aria-labelledby="studentNotificationsDropdown" style="width: 340px;">
+                                <li class="dropdown-header text-primary fw-semibold border-bottom pb-2">Пораки</li>
+                                <div id="studentNotificationsList" class="list-group list-group-flush">
+                                    <p class="text-center text-muted my-3">Нема нови пораки</p>
+                                </div>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <a class="dropdown-item text-center text-primary" href="@Url.Action("Inbox", "Account")">
+                                        <i class="bi bi-inbox me-1"></i> Прикажи сите
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center py-3 border-top">
+        <p>&copy; @DateTime.Now.Year</p>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+
+    <script>
+        (function () {
+            // escape helper
+            function escapeHtml(s) {
+                if (s == null) return '';
+                return String(s).replace(/[&<>"'`=\/]/g, function (c) {
+                    return ({
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;',
+                        '/': '&#x2F;',
+                        '`': '&#x60;',
+                        '=': '&#x3D;'
+                    })[c];
+                });
+            }
+
+            $(function () {
+                // call once at load and every 30s
+                if ($('#mentorNotificationsDropdown').length || $('#studentNotificationsDropdown').length) {
+                    fetchUnifiedNotifications();
+                    setInterval(fetchUnifiedNotifications, 30000);
+                }
+
+                function fetchUnifiedNotifications() {
+                    $.get('/Account/GetNotifications')
+                        .done(function (data) {
+                            if (!data || !data.success) return;
+
+                            // if role is Mentor -> populate mentor dropdown
+                            if (data.role === 'Mentor') {
+                                const badge = $('#mentorNotificationBadge');
+                                const list = $('#mentorNotificationsList');
+                                list.empty();
+
+                                if (!data.notifications || data.notifications.length === 0) {
+                                    badge.addClass('d-none');
+                                    list.append('<p class="text-center text-muted my-3">Нема нови известувања</p>');
+                                    return;
+                                }
+
+                                badge.removeClass('d-none').text(data.count || data.notifications.length);
+
+                                data.notifications.forEach(n => {
+                                    const item = $(`
+                                    <a class="list-group-item list-group-item-action" href="/Account/Inbox#req-${n.Id}">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1 fw-semibold text-primary">${escapeHtml(n.From)}</h6>
+                                            <small class="text-muted">${escapeHtml(n.Timestamp)}</small>
+                                        </div>
+                                        <p class="mb-0 text-muted small">${escapeHtml(n.Subject || 'Без предмет')}</p>
+                                    </a>
+                                `);
+                                    list.append(item);
+                                });
+                            }
+
+                            // if role is Student -> populate student dropdown
+                            if (data.role === 'Student') {
+                                const badge = $('#studentNotificationBadge');
+                                const list = $('#studentNotificationsList');
+                                list.empty();
+
+                                if (!data.notifications || data.notifications.length === 0) {
+                                    badge.addClass('d-none');
+                                    list.append('<p class="text-center text-muted my-3">Нема нови пораки</p>');
+                                    return;
+                                }
+
+                                badge.removeClass('d-none').text(data.count || data.notifications.length);
+
+                                data.notifications.forEach(n => {
+                                    const item = $(`
+                                    <a class="list-group-item list-group-item-action" href="/Account/Inbox#msg-${n.Id}">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1 fw-semibold text-primary">${escapeHtml(n.From)}</h6>
+                                            <small class="text-muted">${escapeHtml(n.Timestamp)}</small>
+                                        </div>
+                                        <p class="mb-0 text-muted small">${escapeHtml(n.Subject || '(без предмет)')}</p>
+                                    </a>
+                                `);
+                                    list.append(item);
+                                });
+                            }
+                        })
+                        .fail(function (xhr) {
+                            console.warn('Fetch notifications failed', xhr.status, xhr.responseText);
+                        });
+                }
+            });
+        })();
+    </script>
+
+
+</body>
+</html>

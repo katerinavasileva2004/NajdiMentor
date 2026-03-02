@@ -1,0 +1,85 @@
+﻿@using WebApplication1.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Најава";
+}
+
+<main class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm w-100" style="max-width: 400px;">
+        <div class="card-body p-4">
+            <h3 class="card-title text-center text-primary mb-4">Најава</h3>
+
+            @* LOCAL LOGIN*@
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+                <div class="mb-3">
+                    <label for="Email" class="form-label">Е‑пошта</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "example@finki.ukim.mk", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <label for="Password" class="form-label">Лозинка</label>
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "••••••••", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-check mb-3">
+                    @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input", id = "RememberMe" })
+                    <label class="form-check-label" for="RememberMe">Запамти ме</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Најави се</button>
+
+            }
+
+            <div class="text-center mb-2">
+                <span>Непостоечки профил?</span>
+                @Html.ActionLink("Регистрирај се", "Register", "Account", null, new { @class = "link-primary ms-1" })
+            </div>
+
+            @* EXTERNAL LOGIN*@
+            @using (Html.BeginForm("ExternalLogin", "Account", FormMethod.Post, new { id = "externalLoginForm", @class = "d-grid gap-2" }))
+            {
+                @Html.AntiForgeryToken()
+                @* preserve returnUrl *@
+                @Html.Hidden("returnUrl", ViewBag.ReturnUrl as string)
+
+                <button type="submit" name="provider" value="Google" class="btn btn-outline-primary">
+                    <i class="bi bi-google"></i> Continue with Google
+                </button>
+
+                <button type="submit" name="provider" value="Microsoft" class="btn btn-outline-primary">
+                    <i class="bi bi-microsoft"></i> Continue with Microsoft
+                </button>
+
+                <button type="submit" name="provider" value="GitHub" class="btn btn-outline-dark">
+                    <i class="bi bi-github"></i> Continue with GitHub
+                </button>
+            }
+
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+    (function () {
+      'use strict';
+      var forms = document.querySelectorAll('.needs-validation');
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+    </script>
+}

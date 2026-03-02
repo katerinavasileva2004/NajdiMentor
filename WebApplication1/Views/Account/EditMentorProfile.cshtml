@@ -1,0 +1,348 @@
+﻿@model WebApplication1.Models.EditMentorModel
+
+@{
+    ViewBag.Title = "EditMentorProfile";
+}
+
+<h2 class="mb-3">Уреди профил</h2>
+
+@{
+    var topicOptions = new[]
+    {
+        new SelectListItem { Text = "Вештачка интелигенција", Value = "Вештачка интелигенција" },
+        new SelectListItem { Text = "Машинско учење", Value = "Машинско учење" },
+        new SelectListItem { Text = "UI/UX дизајн", Value = "UI/UX дизајн" },
+        new SelectListItem { Text = "Сајбер безбедност", Value = "Сајбер безбедност" },
+        new SelectListItem { Text = "Веб програмирање", Value = "Веб програмирање" },
+        new SelectListItem { Text = "Математика", Value = "Математика" },
+        new SelectListItem { Text = "Роботика", Value = "Роботика" },
+        new SelectListItem { Text = "Едукација", Value = "Едукација" },
+        new SelectListItem { Text = "Физика", Value = "Физика" },
+        new SelectListItem { Text = "Алгоритми", Value = "Алгоритми" },
+        new SelectListItem { Text = "Уметност", Value = "Уметност" },
+        new SelectListItem { Text = "Биоинформатика", Value = "Биоинформатика" }
+    };
+
+    var subjectOptions = new[]
+    {
+        new SelectListItem { Text = "Вештачка интелигенција", Value = "Вештачка интелигенција" },
+        new SelectListItem { Text = "Интернет технологии", Value = "Интернет технологии" },
+        new SelectListItem { Text = "Оперативни системи", Value = "Оперативни системи" },
+        new SelectListItem { Text = "Анализа на софтверски барања", Value = "Анализа на софтверски барања" },
+        new SelectListItem { Text = "Интернет програмирање на клиентска страна", Value = "Интернет програмирање на клиентска страна" },
+        new SelectListItem { Text = "Математика 3", Value = "Математика 3" },
+        new SelectListItem { Text = "Веројатност и статистика", Value = "Веројатност и статистика" },
+        new SelectListItem { Text = "Мултимедијални технологии", Value = "Мултимедијални технологии" },
+        new SelectListItem { Text = "Дигитизација", Value = "Дигитизација" },
+        new SelectListItem { Text = "Економија за ИКТ инженери", Value = "Економија за ИКТ инженери" },
+        new SelectListItem { Text = "Маркетинг", Value = "Маркетинг" },
+        new SelectListItem { Text = "Објектно ориентирано програмирање", Value = "Објектно ориентирано програмирање" }
+    };
+}
+
+<div class="card shadow-sm p-4 mb-5">
+    @using (Html.BeginForm("EditMentorProfile", "Account", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Име</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Достапност</label>
+                <div class="form-check form-switch">
+                    @Html.CheckBoxFor(m => m.Available, new { @class = "form-check-input", @id = "availableSwitch" })
+                    <label class="form-check-label" for="availableSwitch">Прифаќам нови барања за менторство</label>
+                </div>
+                @Html.ValidationMessageFor(m => m.Available, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Презиме</label>
+                @Html.TextBoxFor(m => m.Surname, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.Surname, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Термини за консултации</label>
+                @Html.TextBoxFor(m => m.Timeslots, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Timeslots, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Линк на профилна слика</label>
+                @Html.TextBoxFor(m => m.ImageURL, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ImageURL, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Типови на проекти</label>
+                @Html.TextBoxFor(m => m.TypesOfProject, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.TypesOfProject, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Биографија</label>
+                @Html.TextAreaFor(m => m.Biography, 5, 0, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Biography, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Предмети</label>
+                <div class="d-flex align-items-center mb-2">
+                    <select id="subjectSelect" class="form-select me-2">
+                        <option value="">-- Избери предмет --</option>
+                        @foreach (var opt in subjectOptions)
+                        {
+                            <option value="@opt.Value">@opt.Text</option>
+                        }
+                    </select>
+                    <button id="addSubjectBtn" type="button" class="btn btn-outline-primary">Додади</button>
+                </div>
+                <ul id="selectedSubjectsList" class="list-group">
+                    @foreach (var sub in Model.Subjects ?? new List<string>())
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @sub
+                            <button type="button" class="btn-close remove-subject" aria-label="Remove"></button>
+                            <input type="hidden" name="Subjects" value="@sub" />
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Интереси</label>
+                <div class="d-flex align-items-center mb-2">
+                    <select id="topicSelect" class="form-select me-2">
+                        <option value="">-- Избери интерес --</option>
+                        @foreach (var opt in topicOptions)
+                        {
+                            <option value="@opt.Value">@opt.Text</option>
+                        }
+                    </select>
+                    <button id="addTopicBtn" type="button" class="btn btn-outline-primary">Додади</button>
+                </div>
+                <ul id="selectedTopicsList" class="list-group">
+                    @foreach (var top in Model.Topics ?? new List<string>())
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @top
+                            <button type="button" class="btn-close remove-topic" aria-label="Remove"></button>
+                            <input type="hidden" name="Topics" value="@top" />
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            @* ---------- Topic suggestions management UI (new) ---------- *@
+            <div class="col-12 mt-4">
+                <h5 class="text-primary">Предложени теми</h5>
+                <div class="mb-3">
+                    <div class="input-group">
+                        <input id="newTopicTitle" class="form-control" placeholder="Наслов на тема" />
+                        <button id="addTopicSuggestionBtn" type="button" class="btn btn-primary">Додади тема</button>
+                    </div>
+                    <textarea id="newTopicDesc" class="form-control mt-2" placeholder="Краток опис (опционално)"></textarea>
+                </div>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Тема</th><th>Статус</th><th class="text-end">Акции</th></tr>
+                    </thead>
+                    <tbody id="topicsTableBody">
+                        @if (Model.TopicSuggestions != null && Model.TopicSuggestions.Any())
+                        {
+                            foreach (var t in Model.TopicSuggestions)
+                            {
+                                <tr data-id="@t.Id">
+                                    <td>
+                                        <strong>@t.Title</strong>
+                                        <div class="small text-muted">@t.Description</div>
+                                        @if (ViewBag.IsOwner == true && t.IsAssigned && t.AssignedStudentId != null)
+                                        {
+                                            <div class="small text-muted">Доделена на: @t.AssignedStudentName</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (t.IsAssigned)
+                                        {
+                                            <span class="badge bg-success">Доделена</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Достапна</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @if (!t.IsAssigned)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-secondary edit-topic-btn">Уреди</button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger delete-topic-btn">Избриши</button>
+                                            <button type="button" class="btn btn-sm btn-primary assign-topic-btn">Додели</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-warning unassign-topic-btn">Одземи од студент</button>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="3" class="text-muted small">Нема предлог теми.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary">Зачувај</button>
+                <a href="@Url.Action("MentorProfile", new { id = Model.Id })" class="btn btn-secondary">Откажи</a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        (function () {
+            // small helpers
+            var subjectsList = document.getElementById('selectedSubjectsList');
+            var topicsList = document.getElementById('selectedTopicsList');
+
+            subjectsList.addEventListener('click', function (e) { if (e.target.classList.contains('remove-subject')) e.target.closest('li').remove(); });
+            topicsList.addEventListener('click', function (e) { if (e.target.classList.contains('remove-topic')) e.target.closest('li').remove(); });
+
+            function addItem(list, selectId, hiddenName, removeClass) {
+                var select = document.getElementById(selectId);
+                var val = select.value, txt = select.options[select.selectedIndex].text;
+                if (!val) return;
+                if (Array.from(list.querySelectorAll('input[name="' + hiddenName + '"]')).some(i => i.value === val)) return;
+                var li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.innerHTML = txt + `<button type="button" class="btn-close ${removeClass}" aria-label="Remove"></button><input type="hidden" name="${hiddenName}" value="${val}" />`;
+                list.appendChild(li);
+            }
+            document.getElementById('addSubjectBtn').addEventListener('click', () => addItem(subjectsList, 'subjectSelect', 'Subjects', 'remove-subject'));
+            document.getElementById('addTopicBtn').addEventListener('click', () => addItem(topicsList, 'topicSelect', 'Topics', 'remove-topic'));
+
+            // ---------- topic suggestions JS ----------
+            var antiToken = $('input[name="__RequestVerificationToken"]').first().val();
+
+            $('#addTopicSuggestionBtn').off('click').on('click', function (e) {
+                e.preventDefault();
+                var title = $('#newTopicTitle').val().trim();
+                var desc = $('#newTopicDesc').val().trim();
+                if (!title) { alert('Внесете наслов за темата'); return; }
+
+                $.post('/Account/AddTopic', { Title: title, Description: desc, __RequestVerificationToken: antiToken }, function (res) {
+                    if (res && res.success) location.reload();
+                    else alert('Грешка при додавање тема');
+                });
+            });
+
+            // delete
+            $(document).off('click', '.delete-topic-btn').on('click', '.delete-topic-btn', function (e) {
+                e.preventDefault();
+                if (!confirm('Дали сте сигурни дека сакате да ја избришете темата?')) return;
+                var id = $(this).closest('tr').data('id');
+                $.post('/Account/DeleteTopic', { id: id, __RequestVerificationToken: antiToken }, function (res) {
+                    if (res && res.success) location.reload(); else alert(res && res.message ? res.message : 'Грешка при бришење');
+                });
+            });
+
+            // edit (simple prompt)
+            $(document).off('click', '.edit-topic-btn').on('click', '.edit-topic-btn', function (e) {
+                e.preventDefault();
+                var tr = $(this).closest('tr');
+                var id = tr.data('id');
+                var currentTitle = tr.find('strong').text().trim();
+                var currentDesc = tr.find('.text-muted').first().text().trim();
+                var newTitle = prompt('Наслов', currentTitle);
+                if (newTitle == null) return;
+                var newDesc = prompt('Опис', currentDesc);
+                $.post('/Account/EditTopic', { id: id, Title: newTitle, Description: newDesc, __RequestVerificationToken: antiToken }, function (res) {
+                    if (res && res.success) location.reload(); else alert('Грешка при уредување');
+                });
+            });
+
+            // assign: open small modal to pick a candidate student (calls GetTopicCandidates)
+            $(document).off('click', '.assign-topic-btn').on('click', '.assign-topic-btn', function (e) {
+                e.preventDefault();
+                var tr = $(this).closest('tr');
+                var topicId = tr.data('id');
+
+                $.get('/Account/GetTopicCandidates', { topicId: topicId }, function (res) {
+                    if (!res || !res.success) { alert('Не може да се добие список на студенти.'); return; }
+                    var list = res.candidates || [];
+                    var selectHtml = '<select id="assignStudentSelect" class="form-select">';
+                    selectHtml += '<option value="">-- Избери студент --</option>';
+                    list.forEach(function (s) { selectHtml += `<option value="${s.id}">${s.name}</option>`; });
+                    selectHtml += '</select>';
+
+                    var modalHtml = `
+                        <div class="modal fade" id="assignModal" tabindex="-1">
+                          <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                              <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">Додели тема</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                              </div>
+                              <div class="modal-body">${selectHtml}</div>
+                              <div class="modal-footer">
+                                <button type="button" id="confirmAssignBtn" class="btn btn-primary">Додели</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Откажи</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>`;
+
+                    // append and show modal
+                    $('body').append(modalHtml);
+                    var modalEl = document.getElementById('assignModal');
+                    var bsModal = new bootstrap.Modal(modalEl);
+                    bsModal.show();
+
+                    // ensure single handler
+                    $('#confirmAssignBtn').off('click').on('click', function (ev) {
+                        ev.preventDefault();
+                        var studentId = $('#assignStudentSelect').val();
+                        if (!studentId) { alert('Изберете студент'); return; }
+                        $.post('/Account/AssignTopic', { topicId: topicId, studentId: studentId, __RequestVerificationToken: antiToken }, function (res2) {
+                            if (res2 && res2.success) {
+                                bsModal.hide();
+                                location.reload();
+                            } else {
+                                alert('Грешка при доделување на темата');
+                            }
+                        });
+                    });
+
+                    // remove modal markup when hidden
+                    $(modalEl).on('hidden.bs.modal', function () {
+                        $(modalEl).remove();
+                    });
+                });
+            });
+
+            // unassign
+            $(document).off('click', '.unassign-topic-btn').on('click', '.unassign-topic-btn', function (e) {
+                e.preventDefault();
+                if (!confirm('Дали сте сигурни дека сакате да ја оттргнете темата?')) return;
+                var id = $(this).closest('tr').data('id');
+                $.post('/Account/UnassignTopic', { topicId: id, __RequestVerificationToken: antiToken }, function (res) {
+                    if (res && res.success) location.reload(); else alert('Грешка при операцијата');
+                });
+            });
+        })();
+    </script>
+}

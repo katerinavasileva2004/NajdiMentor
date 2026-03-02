@@ -1,0 +1,647 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|c:\\users\\kate\\source\\repos\\najdimentor\\webapplication1\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\externalloginconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\externalloginconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\externalloginfailure.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\externalloginfailure.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\_externalloginslistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\_externalloginslistpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\app_start\\identityconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\app_start\\identityconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\mentorprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\mentorprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\contactform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\contactform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\requestitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\requestitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\opinion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\opinion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\manageviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\manageviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\inbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\inbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\mentorcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\mentorcontact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\project.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\project.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\editmentorprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\editmentorprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\editstudentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\editstudentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\topicsuggestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\topicsuggestion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Kate\\AppData\\Local\\Temp\\gqitrsen..sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\controllers\\managecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\managecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\topic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\topic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\_opinionform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\_opinionform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\inboxcombinedviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\inboxcombinedviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\_replytostudentform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\_replytostudentform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\models\\mentordescription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\mentordescription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_LocalDb__MSSQLLocalDB/aspnet_WebApplication1_202506262316561/True/SqlTable/dbo.Subjects.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|C:\\Users\\Kate\\source\\repos\\NajdiMentor\\webapplication1\\views\\account\\studentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9455F6E4-9915-4398-9E1B-28071A09E54B}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\views\\account\\studentprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 13,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ExternalLoginsListPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_ExternalLoginsListPartial.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\_ExternalLoginsListPartial.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_ExternalLoginsListPartial.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\_ExternalLoginsListPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-02T01:27:09.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ExternalLoginFailure.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ExternalLoginFailure.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\ExternalLoginFailure.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ExternalLoginFailure.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\ExternalLoginFailure.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-02T01:26:50.794Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-02T01:26:40.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Opinion.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Opinion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Opinion.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Opinion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Opinion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-27T20:53:06.546Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MentorProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\MentorProfile.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\MentorProfile.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\MentorProfile.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\MentorProfile.cshtml",
+              "ViewState": "AgIAAGkBAAAAAAAAAAAkwIQBAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-19T15:40:05.575Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ManageViewModels.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\ManageViewModels.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\ManageViewModels.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\ManageViewModels.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\ManageViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T20:30:31.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "TopicSuggestion.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\TopicSuggestion.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\TopicSuggestion.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\TopicSuggestion.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\TopicSuggestion.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwBsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T20:26:21.706Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "gqitrsen..sql",
+              "DocumentMoniker": "C:\\Users\\Kate\\AppData\\Local\\Temp\\gqitrsen..sql",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\gqitrsen..sql",
+              "ToolTip": "C:\\Users\\Kate\\AppData\\Local\\Temp\\gqitrsen..sql",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\gqitrsen..sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-02-15T18:02:41.895Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IdentityConfig.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\IdentityConfig.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\App_Start\\IdentityConfig.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\IdentityConfig.cs",
+              "RelativeToolTip": "WebApplication1\\App_Start\\IdentityConfig.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAASwBwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-15T16:41:41.458Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAACBzwB0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-07T20:31:47.326Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AccountViewModels.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\AccountViewModels.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\AccountViewModels.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\AccountViewModels.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\AccountViewModels.cs",
+              "ViewState": "AgIAACcBAAAAAAAAAAAwwL0AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-26T19:59:05.398Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAANgFAAAAAAAAAAAUwH8FAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T17:04:54.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAiwHYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-11T11:34:03.882Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Web.config",
+              "RelativeDocumentMoniker": "WebApplication1\\Web.config",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Web.config",
+              "RelativeToolTip": "WebApplication1\\Web.config",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-07-11T08:32:03.514Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ExternalLoginConfirmation.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ExternalLoginConfirmation.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\ExternalLoginConfirmation.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ExternalLoginConfirmation.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\ExternalLoginConfirmation.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwAAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-14T14:15:15.984Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcBAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-19T16:27:56.292Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Startup.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Startup.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Startup.cs",
+              "RelativeToolTip": "WebApplication1\\Startup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-12T23:40:22.829Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ManageController.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\ManageController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ManageController.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\ManageController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ManageController.cs",
+              "ViewState": "AgIAAHIBAAAAAAAAAAAuwH4BAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T14:33:01.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Message.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Message.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Message.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Message.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Message.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T12:11:43.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "MentorDescription.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\MentorDescription.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MentorDescription.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\MentorDescription.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MentorDescription.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T12:19:10.595Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RequestItemDto.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\RequestItemDto.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\RequestItemDto.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\RequestItemDto.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\RequestItemDto.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAABsAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-27T21:48:35.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Topic.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Topic.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Topic.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Topic.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Topic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T12:49:09.494Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "_ReplyToStudentForm.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_ReplyToStudentForm.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\_ReplyToStudentForm.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_ReplyToStudentForm.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\_ReplyToStudentForm.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-26T13:01:41.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "InboxCombinedViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\InboxCombinedViewModel.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\InboxCombinedViewModel.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\InboxCombinedViewModel.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\InboxCombinedViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBZwA0AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-26T13:13:22.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "_OpinionForm.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_OpinionForm.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\_OpinionForm.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\_OpinionForm.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\_OpinionForm.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T21:11:26.561Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "BundleConfig.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\BundleConfig.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\App_Start\\BundleConfig.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\BundleConfig.cs",
+              "RelativeToolTip": "WebApplication1\\App_Start\\BundleConfig.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBYAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-25T22:25:28.337Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "dbo.Subjects.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_LocalDb__MSSQLLocalDB/aspnet_WebApplication1_202506262316561/True/SqlTable/dbo.Subjects.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_LocalDb__MSSQLLocalDB/aspnet_WebApplication1_202506262316561/True/SqlTable/dbo.Subjects.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-10-19T21:31:55.291Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T18:09:25.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Subject.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Subject.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Subject.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Subject.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Subject.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T17:30:34.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Project.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Project.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Project.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\Project.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Project.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T17:11:44.823Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "WebApplication1\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAADwvxcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-10T22:18:27.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "StudentProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\StudentProfile.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\StudentProfile.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\StudentProfile.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\StudentProfile.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAANiGwCIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-19T15:40:51.136Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "EditMentorProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\EditMentorProfile.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\EditMentorProfile.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\EditMentorProfile.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\EditMentorProfile.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAIBZwJAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-09T20:13:10.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IdentityModels.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\IdentityModels.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\IdentityModels.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\IdentityModels.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\IdentityModels.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAmwAgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-02T22:40:47.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "EditStudentProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\EditStudentProfile.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\EditStudentProfile.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\EditStudentProfile.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\EditStudentProfile.cshtml",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-09T20:12:09.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MentorContact.cs",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\MentorContact.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MentorContact.cs",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Models\\MentorContact.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MentorContact.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBYAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-19T17:14:53.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ContactForm.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ContactForm.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\ContactForm.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\ContactForm.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\ContactForm.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAIBZwCAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-19T19:42:31.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Inbox.cshtml",
+              "DocumentMoniker": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Inbox.cshtml",
+              "RelativeDocumentMoniker": "WebApplication1\\Views\\Account\\Inbox.cshtml",
+              "ToolTip": "C:\\Users\\Kate\\source\\repos\\NajdiMentor\\WebApplication1\\Views\\Account\\Inbox.cshtml",
+              "RelativeToolTip": "WebApplication1\\Views\\Account\\Inbox.cshtml",
+              "ViewState": "AgIAACIBAAAAAAAAAMBdwDUBAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-19T21:26:16.27Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+﻿@model IEnumerable<WebApplication1.Models.EditMentorModel>
+@{
+    ViewBag.Title = "Ментори";
+}
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>
+<style>
+    .card:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        transition: box-shadow 0.3s ease;
+    }
+</style>
+
+<h2 class="mb-4 text-primary fw-bold">Ментори</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm p-3 mb-5" data-aos="fade-up" data-aos-delay="100">
+            <h5 class="mb-3">Филтрирај</h5>
+            @using (Html.BeginForm("ViewMentors", "Account", FormMethod.Get))
+            {
+                <div class="mb-3">
+                    <label class="form-label">Име</label>
+                    <input type="text" name="name" class="form-control" value="@Request["name"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Презиме</label>
+                    <input type="text" name="surname" class="form-control" value="@Request["surname"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Предмети</label>
+                    <input type="text" name="subject" class="form-control" value="@Request["subject"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Интереси</label>
+                    <input type="text" name="topic" class="form-control" value="@Request["topic"]" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Достапност</label>
+                    <select name="available" class="form-select">
+                        <option value="">--Избери--</option>
+                        <option value="true" @(Request["available"] == "true" ? "selected" : "")>Достапен</option>
+                        <option value="false" @(Request["available"] == "false" ? "selected" : "")>Недостапен</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Пребарај</button>
+            }
+        </div>
+
+        <div class="card shadow-sm p-3 mb-5" data-aos="fade-up" data-aos-delay="200">
+            <h5 class="mb-3">Автоматски избор</h5>
+            @using (Html.BeginForm("FindBestMatch", "Account", FormMethod.Get))
+            {
+                <div class="mb-2">
+                    <select name="matchType" class="form-select" required>
+                        <option value="">--Избери начин на совпаѓање--</option>
+                        <option value="interests">Интереси</option>
+                        <option value="subjects">Предмети</option>
+                        <option value="both">Интереси и предмети</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Најди совпаѓање</button>
+            }
+        </div>
+
+    </div>
+
+    <div class="col-md-9">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @{
+                int delay = 0;
+            }
+            @foreach (var item in Model)
+            {
+                delay += 100;
+                <div class="col" data-aos="fade-up" data-aos-delay="@delay">
+                    <div class="card h-100 shadow-sm border-0">
+                        @if (!string.IsNullOrEmpty(item.ImageURL))
+                        {
+                            <img src="@item.ImageURL" class="card-img-top" alt="Менторска Слика" style="object-fit: cover; height: 300px;">
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                                <span class="text-muted">Нема слика</span>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">@item.Name @item.Surname</h5>
+                            <p class="card-text mb-1"><strong>Email:</strong> @item.Email</p>
+                            <p class="card-text mb-1">
+                                <strong>Достапност:</strong>
+                                @if (item.Available)
+                                {
+                                    <span class="badge bg-success">Достапен</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Недостапен</span>
+                                }
+                            </p>
+                            <p class="card-text mb-1"><strong>Проекти:</strong> @item.TypesOfProject</p>
+                            <p class="card-text mb-1"><strong>Предмети:</strong> @(item.Subjects != null ? string.Join(", ", item.Subjects) : "Нема")</p>
+                            <p class="card-text mb-1"><strong>Интереси:</strong> @(item.Topics != null ? string.Join(", ", item.Topics) : "Нема")</p>
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            @Html.ActionLink("Детали", "MentorProfile", new { id = item.Id }, new { @class = "btn btn-outline-primary btn-sm" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!--Pagination-->
+    </div>
+</div>
+

@@ -1,0 +1,65 @@
+﻿@model WebApplication1.Models.EditStudentModel
+@{
+    ViewBag.Title = "StudentProfile";
+}
+
+<div class="card shadow p-4 mb-5">
+    <h3 class="mb-4">@Model.Name @Model.Surname</h3>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <p><strong>Е-пошта:</strong> @Model.Email</p>
+            <p><strong>Индекс:</strong> @Model.Index</p>
+            <p><strong>Смер:</strong> @Model.Major</p>
+            <p><strong>Циклус:</strong> @Model.Cycle</p>
+            <p><strong>Семестар:</strong> @Model.Semester</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Биографија:</strong><br />@Model.Biography</p>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <h5 class="text-primary">Предмети</h5>
+            @if (Model.Subjects != null && Model.Subjects.Any())
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var subject in Model.Subjects)
+                    {
+                        <li class="list-group-item">@subject</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>Корисникот нема додадено предмети.</p>
+            }
+        </div>
+        <div class="col-md-6">
+            <h5 class="text-primary">Интереси</h5>
+            @if (Model.Topics != null && Model.Topics.Any())
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (var topic in Model.Topics)
+                    {
+                        <li class="list-group-item">@topic</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p>Корисникот нема додадено интереси.</p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        @if (ViewBag.IsOwner)
+        {
+            @Html.ActionLink("Уреди профил", "EditStudentProfile", new { id = Model.Id }, new { @class = "btn btn-outline-primary" })
+        }
+    </div>
+</div>
